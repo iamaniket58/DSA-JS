@@ -48,3 +48,29 @@ var floodFill = function (image, sr, sc, color) {
     dfs(sr, sc);
     return image;
 };
+
+//Revision
+var floodFill = function (image, sr, sc, color) {
+    let m = image.length;
+    let n = image[0].length;
+    let startingColor = image[sr][sc];
+    let visited = new Set();
+    let dfs = (row, col) => {
+        visited.add(row + "," + col);
+        image[row][col] = color;
+        if (col > 0 && image[row][col - 1] == startingColor && !visited.has(row + "," + (col - 1))) {
+            dfs(row, col - 1);
+        }
+        if (col < n - 1 && image[row][col + 1] == startingColor && !visited.has(row + "," + (col + 1))) {
+            dfs(row, col + 1);
+        }
+        if (row > 0 && image[row - 1][col] == startingColor && !visited.has((row - 1) + "," + col)) {
+            dfs(row - 1, col);
+        }
+        if (row < m - 1 && image[row + 1][col] == startingColor && !visited.has((row + 1) + "," + col)) {
+            dfs(row + 1, col);
+        }
+    }
+    dfs(sr, sc);
+    return image;
+};

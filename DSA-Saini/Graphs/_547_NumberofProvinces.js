@@ -7,7 +7,7 @@ var findCircleNum = function (isConnected) {
         for (let i = 0; i< isConnected[0].length; i++) {
             if (isConnected[start][i] == 1 && !visited.has(i)) {
                 visited.add(i);
-                dfs(i)
+                dfs(i);
             }
         }
     }
@@ -68,4 +68,37 @@ var findCircleNum = function (isConnected) {
     }
 
     return provinces;
+};
+
+//Revision- bruite Force
+var findCircleNum = function (isConnected) {
+    let n = isConnected.length;
+    let graph = {};
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+            if (i == j) continue;
+            if (!graph[i]) graph[i] = [];
+            if (isConnected[i][j] == 1) graph[i].push(j);
+        }
+    }
+    console.log(graph);
+    let visited = new Set();
+    let dfs = (n) => {
+        visited.add(n);
+        for (let neighbor of graph[n] || []) {
+            if (!visited.has(neighbor)) {
+                dfs(neighbor);
+            }
+        }
+    }
+
+
+    let provinceCount = 0;
+    for (let i = 0; i < n; i++) {
+        if (!visited.has(i)) {
+            dfs(i);
+            provinceCount++;
+        }
+    }
+    return provinceCount;
 };

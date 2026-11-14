@@ -2,24 +2,51 @@
  * @param {string} s
  * @return {number}
  */
+
+//Revision
+var numDecodings = function (s) {
+    let map = {};
+    let recursion = (str) => {
+        if (map[str] == undefined) {
+            let result1 = 0;
+            let result2 = 0;
+            if (str == "") {
+                return 1;
+            }
+            let str1 = str[0];
+            if (str1 != 0) result1 = recursion(str.substring(1));
+            if (str.length >= 2 && str1 != 0) {
+                let str2 = str[0] + str[1];
+                if (str2 >= 10 && str2 <= 26) {
+                    result2 = recursion(str.substring(2));
+                }
+            }
+            map[str] = result1 + result2;
+        }
+        return map[str];
+
+    }
+    return recursion(s);
+};
+
 //DP-1
 var numDecodings = function (s) {
-    let dp={};
+    let dp = {};
     let fn = (remS) => {
         let n = remS.length;
         if (remS == '') return 1;
         if (remS == '0') return 0;
-        if(remS in dp)return dp[remS];
+        if (remS in dp) return dp[remS];
         let lastDigit = remS.substring(n - 1);
         let last2Digit = remS.substring(n - 2);
-        let ans=0
+        let ans = 0
         if (lastDigit != '0') {
-           ans+= fn(remS.substring(0, n - 1));
+            ans += fn(remS.substring(0, n - 1));
         }
-        if(last2Digit>=10 && last2Digit<=26){
-            ans+=fn(remS.substring(0,n-2));
+        if (last2Digit >= 10 && last2Digit <= 26) {
+            ans += fn(remS.substring(0, n - 2));
         }
-        dp[remS]=ans;
+        dp[remS] = ans;
         return ans;
 
     }
@@ -27,27 +54,27 @@ var numDecodings = function (s) {
 };
 //DP-Almost same as above
 var numDecodings = function (s) {
-    let dp={};
+    let dp = {};
     let fn = (remS) => {
         let n = remS.length;
         if (remS == '') return 1;
         if (remS == '0') return 0;
-        if(dp[remS]!=undefined)return dp[remS];
+        if (dp[remS] != undefined) return dp[remS];
         let lastDigit = remS.substring(n - 1);
         let last2Digit = remS.substring(n - 2);
-        let ans=0
+        let ans = 0
         if (lastDigit != '0') {
-           ans+= fn(remS.substring(0, n - 1));
+            ans += fn(remS.substring(0, n - 1));
         }
-        if(last2Digit>=10 && last2Digit<=26){
-            ans+=fn(remS.substring(0,n-2));
+        if (last2Digit >= 10 && last2Digit <= 26) {
+            ans += fn(remS.substring(0, n - 2));
         }
-        dp[remS]=ans;
+        dp[remS] = ans;
         return ans;
 
     }
     return fn(s);
-};  
+};
 //DP-Another way
 var numDecodings = function (s) {
     let dp = {};
@@ -146,7 +173,7 @@ var numDecodings = function (s) {
         //     return;
         // }
         rem[rem.length - 1] != 0 && recursion(rem.substring(0, rem.length - 1));
-        if(+rem.substring(rem.length-2)>=10 && +rem.substring(rem.length-2)<=26)recursion(rem.substring(0, rem.length - 2));
+        if (+rem.substring(rem.length - 2) >= 10 && +rem.substring(rem.length - 2) <= 26) recursion(rem.substring(0, rem.length - 2));
     }
     recursion(s);
     return count;
