@@ -55,6 +55,24 @@ var allPathsSourceTarget = function (graph) {
     return result;
 };
 
+var allPathsSourceTarget = function (graph) {
+    let stack = [[0]];
+    let n = graph.length;
+    let ans = [];
+    while (stack.length) {
+        let path = stack.pop();
+        let curr = path[path.length - 1]
+        if (curr == n - 1) {
+            ans.push([...path]);
+            // continue;
+        }
+        for (let n of graph[curr]) {
+            stack.push([...path, n])
+        }
+    }
+    return ans;
+};
+
 //Revision
 var allPathsSourceTarget = function (graph) {
     let result = [];

@@ -19,7 +19,7 @@ var validPath = function (n, edges, source, destination) {
     while (q.length) {
         let curr = q.shift();
         if (curr == destination) return true;
-        for (let n of map[curr]) {
+        for (let n of map[curr] || []) {
             if (!visited.has(n)) {
                 q.push(n);
                 visited.add(n);
@@ -94,11 +94,11 @@ var validPath = function (n, edges, source, destination) {
     }
     let visited = new Set([source]);
     let dfs = (curr) => {
-        if (curr == destination)return true;
+        if (curr == destination) return true;
         for (let n of map[curr]) {
             if (!visited.has(n)) {
                 visited.add(n);
-                if(dfs(n))return true
+                if (dfs(n)) return true
             }
 
         }
