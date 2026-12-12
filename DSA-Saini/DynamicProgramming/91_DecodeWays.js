@@ -29,6 +29,28 @@ var numDecodings = function (s) {
     return recursion(s);
 };
 
+//Revision- Using Index
+var numDecodings = function (s) {
+    let count = 0;
+    let map = {};
+    let n = s.length
+    let dfs = (index) => {
+        if (map[index]) return map[index];
+        if (index == n) return 1;
+        let sub1 = s[index];
+        let sub2 = s[index] + s[index + 1];
+        let total = 0;
+        if (sub1 > 0 && sub1 <= 9) {
+            total += dfs(index + 1)
+        }
+        if (sub2 >= 10 && sub2 <= 26) {
+            total += dfs(index + 2)
+        }
+        return map[index] = total;
+    }
+    return dfs(0);
+};
+
 //DP-1
 var numDecodings = function (s) {
     let dp = {};

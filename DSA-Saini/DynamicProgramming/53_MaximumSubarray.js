@@ -14,13 +14,14 @@ var maxSubArray = function (nums) {
     }
     return maxSum;
 };
+
 //M2: Another way of doing kadane's
 var maxSubArray = function (nums) {
     let maxsum = -Infinity;
     let sum = 0;
     for (let i = 0; i < nums.length; i++) {
         sum += nums[i];
-        maxsum=Math.max(maxsum, sum);
+        maxsum = Math.max(maxsum, sum);
         if (sum < 0) {
             sum = 0;
         }
@@ -41,4 +42,18 @@ var maxSubArray = function (nums) {
         }
     }
     return maxSum;
+};
+
+var maxSubArray = function (nums) {
+    let max = -Infinity;
+    let n = nums.length;
+    for (let i = 0; i < n; i++) {
+        let sum = nums[i];
+        max = Math.max(max, sum);
+        for (let j = i + 1; j < n; j++) {
+            sum += nums[j];
+            max = Math.max(max, sum);
+        }
+    }
+    return max;
 };
